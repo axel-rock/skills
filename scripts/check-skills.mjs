@@ -116,11 +116,13 @@ function walkFiles(dir, out = []) {
   return out;
 }
 
+const binaryExts = new Set([".mp4", ".mp3", ".wav", ".png", ".jpg", ".jpeg", ".webp", ".gif"]);
 const allFiles = walkFiles(root);
 for (const file of allFiles) {
   const rel = path.relative(root, file);
   // Skip this guardrail script itself so rule patterns do not self-trigger
   if (rel === "scripts/check-skills.mjs") continue;
+  if (binaryExts.has(path.extname(rel).toLowerCase())) continue;
 
   if (rel.endsWith(".mjs")) {
     const res = spawnSync(process.execPath, ["--check", file], { encoding: "utf8" });

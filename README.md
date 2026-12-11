@@ -10,6 +10,12 @@ Built for builders, product founders, and students who want sharper audio output
 - **Engineering & Product Craft (`new-vendor`, `runtime-guardrails`, `adversarial-review`, `ui-consistency`, `deep-research`, `benchmarks`, `demo-repro`, `clip-editor`):** battle-tested playbooks including a 40-vendor OAuth/MCP integration guide, mechanical backend reliability laws, and automated UI/video demo pipelines.
 - **Thinking, Writing & Agent Craft (`ketchup`, `distill`, `unslop`, `grill-me`, `reframe`, `sharpen`, `correct`, `no-prose`):** fast manual slash commands to cut jargon, strip AI writing tells (with an automated `slop-scan.sh`), and eliminate repeated agent mistakes.
 
+### Hear `voice-ready-text` in 19 seconds
+
+Click the frame below to watch and listen to a 19-second update written with `voice-ready-text` and spoken by ElevenLabs v4:
+
+[![Watch the 19-second voice-ready-text demo](examples/voice-demo-preview.png)](https://github.com/axel-rock/skills/raw/main/examples/voice-demo.mp4)
+
 ## Quick install
 
 Clone the repo anywhere, then symlink the skills you want into your agent's global skills folder:
