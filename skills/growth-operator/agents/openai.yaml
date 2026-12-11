@@ -1,0 +1,5 @@
+interface:
+  display_name: "Growth Operator"
+  short_description: "Run evidence-backed growth and distribution loops"
+policy:
+  allow_implicit_invocation: false

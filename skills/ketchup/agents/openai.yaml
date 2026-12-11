@@ -1,0 +1,5 @@
+interface:
+  display_name: "Ketchup"
+  short_description: "Catch up in plain words and small visuals"
+policy:
+  allow_implicit_invocation: false

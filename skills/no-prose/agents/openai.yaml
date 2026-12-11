@@ -1,0 +1,5 @@
+interface:
+  display_name: "No Prose"
+  short_description: "Replace enforceable prose rules with real checks"
+policy:
+  allow_implicit_invocation: false

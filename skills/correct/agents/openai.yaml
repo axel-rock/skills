@@ -1,0 +1,5 @@
+interface:
+  display_name: "Correct"
+  short_description: "Eliminate repeated agent mistakes with guardrails"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Clip Editor"
+  short_description: "Cut and pace video clips in code"
+policy:
+  allow_implicit_invocation: false

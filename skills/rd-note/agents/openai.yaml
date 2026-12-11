@@ -1,0 +1,5 @@
+interface:
+  display_name: "R&D Note"
+  short_description: "Capture technical R&D evidence and measurements"
+policy:
+  allow_implicit_invocation: false

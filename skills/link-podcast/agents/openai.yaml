@@ -1,0 +1,5 @@
+interface:
+  display_name: "Link Podcast"
+  short_description: "Turn shared Slack links into a two-host episode"
+policy:
+  allow_implicit_invocation: false

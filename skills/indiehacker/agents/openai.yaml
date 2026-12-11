@@ -1,0 +1,5 @@
+interface:
+  display_name: "Indie Hacker"
+  short_description: "Make lean bootstrapped MVP and launch calls"
+policy:
+  allow_implicit_invocation: false

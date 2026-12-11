@@ -1,0 +1,5 @@
+interface:
+  display_name: "Writing for Agents"
+  short_description: "Craft guide for skills and AGENTS.md files"
+policy:
+  allow_implicit_invocation: false

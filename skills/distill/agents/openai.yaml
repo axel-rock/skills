@@ -1,0 +1,5 @@
+interface:
+  display_name: "Distill"
+  short_description: "Cut text to the fewest, simplest words in one glance"
+policy:
+  allow_implicit_invocation: false

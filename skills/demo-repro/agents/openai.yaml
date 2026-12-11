@@ -1,0 +1,5 @@
+interface:
+  display_name: "Demo Repro"
+  short_description: "Build clean animated product demos from code"
+policy:
+  allow_implicit_invocation: false

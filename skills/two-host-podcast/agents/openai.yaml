@@ -1,0 +1,5 @@
+interface:
+  display_name: "Two-Host Podcast"
+  short_description: "Turn source material into a two-host audio brief"
+policy:
+  allow_implicit_invocation: false
