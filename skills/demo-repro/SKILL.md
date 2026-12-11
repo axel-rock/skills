@@ -1,54 +1,34 @@
 ---
 name: demo-repro
-description: "Turn a messy screenshare (or code plus voice narration) into a clean, focused, animated product demo from real code, with safe placeholder data and voice-synced zooms."
+description: "Turn a messy screenshare, PR, or live app into a clean, focused product demo from real code. Curates fictional data, captures at 2x Retina, locks the camera cleanly on the hero interaction, and verifies every cut visually. Use when showcasing a feature without staging a live workspace."
 disable-model-invocation: true
 ---
 
 # Demo repro
 
-Turn a cluttered live screen recording (with real customer names, `test 1 / test 2` sidebar clutter, and a tiny feature buried in the viewport) or a PR plus voiceover into a clean, focused animated product demo built from real code.
+Turn a running product (or isolated real component) into a calm, legible motion showcase built from real code with zero private data.
 
-## Pick the lightest path
+## 1. Choose the capture path
 
-### Path 1: Code-to-motion UI spotlight (Remotion or isolated real component)
+- **Live app replay (default for end-to-end flows):** use a dedicated non-admin demo workspace seeded with clean fictional labels (`Northwind`, `Q4 revenue review`). Automate with human pacing (eased mouse paths, subtle click ripples, ~14 cps typing) and log exact event timestamps (`timings.json`). Delete throwaway runs afterward.
+- **Isolated real component (Remotion or sandbox page):** use when spotlighting one focused control or before-and-after UI state. Read the real component, styles, and design tokens from the product repo so typography, spacing, and interactions stay authentic.
 
-Best for one UI control, interaction, or before-and-after change (a model picker, an onboarding card, a triage state).
+Write a short `curation.md` table before capturing: map every real customer name, email, or `test 1 / test ABC` artifact to its fictional replacement (or mark hidden).
 
-1. **Read the real component and styles** from the product repo so typography, tokens, spacing, and motion stay authentic. Never draw generic mockups.
-2. **Strip everything that does not serve the point.** Keep only the minimal anchor context needed to orient the viewer.
-3. **Swap in realistic placeholder data:** replace real customers and `test 1 / test ABC` noise with clean fictional labels (such as `Northwind`, `Q4 revenue review`, or `RFP review`), or hide the sidebar completely if it adds no clarity.
-4. **Sync motion to narration** using word timestamps (ElevenLabs Scribe or Whisper):
-   - Start wide for 1 to 2 seconds, then smoothly zoom and frame the hero control (`1.6x` to `2.5x`, eased `cubic-bezier`, 350 to 500 ms).
-   - Land hover, click, and state transitions within 150 ms of the spoken cue.
-   - Use soft dimming or blur outside the hero region rather than loud red boxes.
-5. **Preserve the authentic look:** match the product's palette and fonts, avoid bouncy animations, and render crisp 1080p (`1920x1080`, `1080x1350`, or `1080x1920`) with a subtle cursor only when pointer movement explains the interaction.
+## 2. Capture and camera craft
 
-### Path 2: Clean-stage Playwright replay (real running app)
+- **Record at 2x Retina:** capture `1280x720` at `deviceScaleFactor: 2` (`2560x1440` native) so 1.5x to 2x zooms stay tack-sharp at 1080p.
+- **Orient wide once, then lock in:** show the full product workspace for ~1s so the viewer recognizes the real app, then frame tightly on the hero interaction so text is legible on a phone screen without squinting.
+- **Keep layouts still while generating:** keep agent thinking or tool activity collapsed to one calm line so the page does not jump, and show each generated result once rather than repeating an in-chat preview and full view back to back.
+- **Tripod-locked holds vs decisive moves:** render static holds, reading beats, and interactive drags with pure integer `crop + scale` (zero subpixel drift or camera shake). Reserve `zoompan` strictly for short decisive transitions (0.7s to 0.95s) computed at native 2x resolution before downscaling.
+- **Settle before live updates:** let the camera stop at least 0.5s before any live number jump, status flip, or widget reveal so the viewer reads both states cleanly.
+- **Authentic marks and external apps:** copy production SVG logos verbatim and preserve `mask { mask-type: alpha; }` whenever the app stylesheet relies on alpha masking (Chromium defaults SVG masks to luminance, washing out colors). Frame third-party desktop captures (ChatGPT, Claude, etc.) inside clean window chrome so context reads instantly.
+- **Compress waits honestly:** keep clicks and drags real-time; speed-ramp multi-second waits with `timings.json`, and fade cropped bottom edges cleanly into the background rather than hard-cutting cards mid-row.
 
-Best for an end-to-end live workflow (uploading a file, running a job, showing real output).
+## 3. Verification gate
 
-1. **Use a dedicated non-admin demo workspace** seeded with clean fictional projects. Never record a production customer org or personal admin email.
-2. **Automate with human pacing:** eased mouse paths, subtle click ripples, ~14 cps jittered typing, recorded at 1080p (`Xvfb` + `ffmpeg` CRF 14) while logging exact timestamps to `markers.json`.
-3. **Compress waits in code:** run a single-pass `ffmpeg` piecewise `setpts` speed ramp using `markers.json`. Keep clicks real-time, squeeze long waits into 5 to 7 seconds with a small speed badge (`xN, M min S s`).
-4. Delete throwaway demo runs after capture.
+Run every check before handoff (and follow `clip-editor` for BT.709 color-accurate encoding, voice-synced timing, loudness, and versioned files):
 
-## Data curation sheet
-
-Before rendering, write a short `curation.md` table next to the demo spec:
-
-| Visible item | Action | Replacement | Why |
-| --- | --- | --- | --- |
-| Real customer name | replace | `Northwind` | Privacy and clarity |
-| `test 1`, `test ABC` | remove or replace | `Q4 revenue review` | Cut dev clutter |
-| Full app chrome (95% of frame) | zoom or crop | Hero control plus one anchor edge | Keep focus on the feature |
-
-## Verification gate
-
-Before handing off any video:
-
-1. Generate a frame contact sheet (`ffmpeg -vf "fps=1,tile=6x4"`) and inspect every frame:
-   - Zero real customer names, emails, API keys, or internal URLs.
-   - Zero `test 1` or lorem ipsum clutter.
-   - Hero control is readable on a phone screen without squinting.
-   - Transitions land on the spoken cues.
-2. Verify output encoding with `ffprobe`: H.264 `yuv420p`, AAC audio, `-14 LUFS`, `+faststart`. Never overwrite a previous render file.
+1. Inspect a 1 fps contact sheet (`ffmpeg -vf "fps=1,tile=6x4"`) frame by frame: zero private names, emails, keys, or `test 1` clutter; zero mid-card clipping; accurate brand colors; phone-screen legibility.
+2. Run `blackdetect` and `ffprobe` to confirm zero black frames, expected duration, and `bt709` color tagging.
+3. Save versioned outputs (`-v1`, `-v2`) alongside `curation.md` and the contact sheet; never overwrite an earlier render.
