@@ -38,7 +38,7 @@ done
 
 Following Matt Pocock (`mattpocock/skills`) and Lauren Tan (`pstack`), skills are split into two buckets so sessions stay lean and never exhaust discovery budgets:
 
-- **Ambient (7 skills, under 1,800 description chars total):** auto-loaded into sessions so the agent reaches for them unprompted.
+- **Ambient (12 skills, under 1,800 description chars total):** auto-loaded into sessions so the agent reaches for them unprompted.
 - **Manual-only (19 skills):** marked `disable-model-invocation: true` (plus `agents/openai.yaml` with `allow_implicit_invocation: false` for Codex). Zero ambient context cost until you invoke them explicitly (for example `/ketchup`, `/distill`, `/unslop`, `/two-host-podcast`).
 
 ## Skill catalog
@@ -63,6 +63,11 @@ Following Matt Pocock (`mattpocock/skills`) and Lauren Tan (`pstack`), skills ar
 | `new-vendor` | Ambient | Connect a product natively to a new third-party vendor (OAuth, API key, MCP), with a 40-vendor reference table. |
 | `runtime-guardrails` | Ambient | Build five mechanical reliability laws (bounded loops, durable acks, budgeted I/O, memory caps, deploy probes) into backends. |
 | `ui-consistency` | Ambient | Audit rendered UI states against implementation to catch visual and interaction drift. |
+| `prove-before-handoff` | Ambient | Verify deployed builds, live traces, full scope, and honest metrics before claiming work is ready, fixed, or done. |
+| `show-dont-tell` | Ambient | Deliver clickable previews, narrated demos, code-owned maps, and one living summary for UI, UX, or architecture reviews. |
+| `zero-friction-ops` | Ambient | Unblock credentials, auth links, console setup, CI flakes, and multi-agent ops without making the user a manual proxy. |
+| `systemic-design` | Ambient | Design unified primitives, user-agent parity, cursor pagination, and real app integration instead of patches or caps. |
+| `intent-and-craft` | Ambient | Translate references, taste, and prior feedback into faithful UI, 3D, audio, or research without literalism or regressions. |
 | `growth-operator` | Manual | Run evidence-backed growth and distribution loops with strict external-action guardrails. |
 | `indiehacker` | Manual | Lean bootstrapped MVP scoping and launch judgment with real case studies. |
 | `rd-note` | Manual | Capture technical R&D investigations while evidence, chronology, and failed approaches are still fresh. |
